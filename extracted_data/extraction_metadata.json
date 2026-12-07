@@ -1,0 +1,129 @@
+{
+  "raw_rows_loaded": 1416995,
+  "extreme_ber_or_area_removed": 55,
+  "latest_assessment_date": "2026-06-25",
+  "ten_year_expiry_cutoff": "2016-06-25",
+  "provisional_rows_in_raw": 40729,
+  "expired_over_10yr_in_raw": 411234,
+  "post_may2026_scale_rows_in_raw": 20451,
+  "multi_dwelling_mprn_rows_in_raw": 10341,
+  "sa_code_populated_pct": 74.17,
+  "sa_code_error_gt_5pct_rows": 73940,
+  "deap_2026_elec_pef": 1.5,
+  "deap_2026_elec_co2_kg_kwh": 0.1685,
+  "include_provisional": false,
+  "valid_only_10yr": false,
+  "provisional_removed": 40729,
+  "expired_removed": 0,
+  "clean_rows": 1376211,
+  "valid_delivered_energy_rows": 1322956,
+  "valid_delivered_energy_pct": 96.13,
+  "unique_counties_26": 26,
+  "unique_seai_regions": 55,
+  "unique_dwelling_types": 11,
+  "elapsed_seconds": 194.5,
+  "outputs": [
+    {
+      "file": "01_by_building_category_and_ber_band.csv",
+      "rows": 75,
+      "cols": 122,
+      "size_kb": 61.4
+    },
+    {
+      "file": "02_by_dwelling_type_and_ber_band.csv",
+      "rows": 164,
+      "cols": 122,
+      "size_kb": 130.3
+    },
+    {
+      "file": "03_by_building_category_and_ber_grade.csv",
+      "rows": 35,
+      "cols": 122,
+      "size_kb": 30.4
+    },
+    {
+      "file": "03b_by_building_category_and_ber_2026_scale.csv",
+      "rows": 39,
+      "cols": 122,
+      "size_kb": 33.4
+    },
+    {
+      "file": "03c_by_building_category_and_ber_2026_pef_norm.csv",
+      "rows": 40,
+      "cols": 122,
+      "size_kb": 34.2
+    },
+    {
+      "file": "04_by_county_building_category_and_ber_band.csv",
+      "rows": 1630,
+      "cols": 110,
+      "size_kb": 1135.3
+    },
+    {
+      "file": "05_by_county_dwelling_type_and_ber_band.csv",
+      "rows": 3730,
+      "cols": 110,
+      "size_kb": 2568.1
+    },
+    {
+      "file": "06_by_seai_region_building_category_and_ber_grade.csv",
+      "rows": 1585,
+      "cols": 110,
+      "size_kb": 1099.5
+    },
+    {
+      "file": "07_by_building_category_construction_era_and_ber_grade.csv",
+      "rows": 247,
+      "cols": 123,
+      "size_kb": 193.5
+    },
+    {
+      "file": "08_by_building_category_heating_system_and_ber_grade.csv",
+      "rows": 254,
+      "cols": 123,
+      "size_kb": 200.0
+    },
+    {
+      "file": "09a_by_county_summary.csv",
+      "rows": 26,
+      "cols": 113,
+      "size_kb": 22.2
+    },
+    {
+      "file": "09b_by_seai_region_summary.csv",
+      "rows": 55,
+      "cols": 113,
+      "size_kb": 43.6
+    },
+    {
+      "file": "10a_building_parameters_by_category.csv",
+      "rows": 5,
+      "cols": 126,
+      "size_kb": 7.2
+    },
+    {
+      "file": "10b_building_parameters_by_dwelling_type.csv",
+      "rows": 11,
+      "cols": 126,
+      "size_kb": 12.1
+    },
+    {
+      "file": "11_caveat_sensitivity_comparison.csv",
+      "rows": 24,
+      "cols": 20,
+      "size_kb": 5.5
+    },
+    {
+      "file": "12_cso_census_weighting_comparison.csv",
+      "rows": 5,
+      "cols": 19,
+      "size_kb": 1.7
+    },
+    {
+      "file": "data_dictionary.csv",
+      "rows": 130,
+      "cols": 4,
+      "size_kb": 13.3
+    }
+  ]
+}

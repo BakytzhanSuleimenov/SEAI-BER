@@ -1,0 +1,131 @@
+column_name,data_type,unit,description
+BuildingCategory,category,-,"Grouped building type: Detached, Attached, Apartment (incl. Maisonette), House (Unspecified), Basement Dwelling"
+DwellingTypeDescr,category,-,Exact SEAI dwelling type description (11 types)
+BER_Band,category,-,Pre-24 May 2026 15-band SEAI BER scale (A1-G) from as-published BerRating (CSO Table A)
+BER_Grade,category,-,Parent 7-letter BER grade (A-G) from pre-2026 15-band thresholds (CSO interim compatibility scale)
+BER_Grade_2026,category,-,"Post-24 May 2026 official 8-band EU EPBD recast scale (A0=ZEB<=42 & CO2<=5 & zero fossil, A<=75, B<=150, C<=225, D<=275, E<=325, F<=375, G>375)"
+BER_Grade_2026_Norm,category,-,Post-24 May 2026 8-band scale assigned using DEAP 4.3.1 (2026) electricity PEF/CO2-normalized primary energy & CO2
+County,category,-,"Standardized 26 Irish counties (Dublin 1-24/6W/Co. Dublin merged; Cork/Galway/Limerick/Waterford City+County merged). Note: DEAP uses ONE national climate (Dublin Airport), so county differences reflect building stock, not local weather"
+CountyName,category,-,Original SEAI geographic region (55 regions incl. Dublin postal districts and cities)
+ConstructionEra,category,-,Construction age band aligned with Irish Building Regulations / Part L milestones
+HeatingSystemGroup,category,-,Main space heating system separating Electricity - Heat Pump (eff >= 150%) from Electricity - Direct/Storage
+n_dwellings,integer,count,Dwellings in group (default excludes unbuilt Provisional BERs & extreme corrupt BER outliers >2500 or <-500)
+n_valid_delivered,integer,count,Dwellings with complete delivered energy accounting (excludes ~2.8% unreported communal-heating / missing component rows)
+counties_represented,integer,count,Number of Irish counties (out of 26) contributing to cross-county equal-weighted stats
+ber_rating_mean_kwh_m2_yr,float,kWh/m2/yr,Mean as-published SEAI BER Rating (DEAP theoretical regulated primary energy; excludes cooking/appliances; reflects assessment-year electricity PEF)
+ber_rating_median_kwh_m2_yr,float,kWh/m2/yr,Median as-published BER Rating
+ber_rating_std_kwh_m2_yr,float,kWh/m2/yr,Standard deviation of as-published BER Rating
+ber_norm2026_mean_kwh_m2_yr,float,kWh/m2/yr,Mean 2026-grid-normalized BER Rating: all electrical end-uses & PV re-evaluated at DEAP 4.3.1 electricity PEF = 1.50 (removes 2008-2025 PEF drift 2.70->1.50)
+ber_norm2026_median_kwh_m2_yr,float,kWh/m2/yr,Median 2026-grid-normalized BER Rating
+elec_pef_assessment_mean,float,kWh_p/kWh_d,Mean historical DEAP electricity primary energy factor active at time of assessment (PrimaryEnergyLighting / DeliveredLightingEnergy)
+net_primary_mean_kwh_yr,float,kWh/yr,Mean as-published annual net primary energy per dwelling (BerRating * Total Floor Area)
+gross_primary_mean_kwh_m2_yr,float,kWh/m2/yr,"Mean gross primary energy intensity (sum of 6 primary end-uses / TFA, before on-site PV export credit)"
+gross_primary_mean_kwh_yr,float,kWh/yr,Mean gross annual primary energy per dwelling
+primary_space_mean_kwh_yr,float,kWh/yr,Mean annual primary energy for space heating (Main + Secondary)
+primary_water_mean_kwh_yr,float,kWh/yr,Mean annual primary energy for water heating (Main + Supplementary)
+primary_lighting_mean_kwh_yr,float,kWh/yr,Mean annual primary energy for lighting
+primary_pumps_fans_mean_kwh_yr,float,kWh/yr,Mean annual primary energy for pumps & fans
+delivered_total_mean_kwh_m2_yr,float,kWh/m2/yr,Mean total delivered (final) regulated energy per m2 reconstructed from 6 delivered components (PEF-invariant; excludes cooking/appliances; note Coyne & Denny 2021 prebound/rebound gap)
+delivered_total_median_kwh_m2_yr,float,kWh/m2/yr,Median total delivered regulated energy intensity
+delivered_total_mean_kwh_yr,float,kWh/yr,Mean annual delivered regulated energy per dwelling (Space + Water + Lighting + Pumps/Fans)
+delivered_total_median_kwh_yr,float,kWh/yr,Median annual delivered regulated energy per dwelling
+delivered_space_mean_kwh_m2_yr,float,kWh/m2/yr,Mean delivered space heating energy per m2 (Main + Secondary)
+delivered_space_mean_kwh_yr,float,kWh/yr,Mean annual delivered space heating energy per dwelling
+delivered_water_mean_kwh_m2_yr,float,kWh/m2/yr,Mean delivered domestic hot water energy per m2 (Main + Supplementary)
+delivered_water_mean_kwh_yr,float,kWh/yr,Mean annual delivered water heating energy per dwelling
+delivered_lighting_mean_kwh_m2_yr,float,kWh/m2/yr,Mean delivered lighting energy per m2
+delivered_lighting_mean_kwh_yr,float,kWh/yr,Mean annual delivered lighting energy per dwelling
+delivered_pumps_fans_mean_kwh_m2_yr,float,kWh/m2/yr,Mean delivered pumps & fans energy per m2
+delivered_pumps_fans_mean_kwh_yr,float,kWh/yr,Mean annual delivered pumps & fans energy per dwelling
+onsite_renewable_prod_mean_kwh_yr,float,kWh/yr,"Mean annual on-site delivered renewable generation (e.g., Solar PV)"
+net_delivered_mean_kwh_m2_yr,float,kWh/m2/yr,Mean net delivered energy per m2 after subtracting on-site renewable production
+net_delivered_mean_kwh_yr,float,kWh/yr,Mean net annual delivered energy per dwelling after subtracting on-site renewable production
+co2_rating_mean_kg_m2_yr,float,kgCO2/m2/yr,Mean as-published CO2 intensity (reflects historical electricity emission factors 0.643->0.1685 kg/kWh)
+co2_rating_median_kg_m2_yr,float,kgCO2/m2/yr,Median as-published CO2 intensity
+co2_norm2026_mean_kg_m2_yr,float,kgCO2/m2/yr,Mean 2026-grid-normalized CO2 intensity (electrical end-uses re-evaluated at DEAP 4.3.1 factor 0.1685 kgCO2/kWh)
+co2_total_mean_kg_yr,float,kgCO2/yr,Mean as-published annual CO2 emissions per dwelling
+u_wall_mean_w_m2k,float,W/m2K,Mean external wall U-value across exposed walls (WallArea > 0 & 0 < U <= 6.0)
+u_wall_median_w_m2k,float,W/m2K,Median exposed external wall U-value
+u_wall_nondefault_mean_w_m2k,float,W/m2K,"Mean wall U-value excluding exact DEAP Table S3/2.21 base age-band defaults {2.20,2.10,1.73,1.10,0.60,0.55,0.37,0.27,0.21} (addresses Ahern & Norton pessimistic default caveat)"
+pct_wall_on_deap_default,float,%,Share of exposed wall records matching exact DEAP base age-band default U-values
+u_roof_mean_w_m2k,float,W/m2K,Mean roof U-value across exposed roofs (RoofArea > 0 & 0 < U <= 6.0; excludes non-top-floor apartments)
+u_roof_median_w_m2k,float,W/m2K,Median exposed roof U-value
+u_roof_nondefault_mean_w_m2k,float,W/m2K,"Mean exposed roof U-value excluding exact DEAP base age-band defaults {2.30,0.40,0.35,0.25,0.22,0.20,0.16}"
+pct_roof_on_deap_default,float,%,Share of exposed roof records matching exact DEAP base age-band default U-values
+n_exposed_roof,integer,count,Dwellings in group with an exposed roof (RoofArea > 0)
+u_floor_mean_w_m2k,float,W/m2K,Mean exposed floor U-value (FloorArea > 0 & 0 < U <= 6.0; excludes mid/top-floor apartments)
+u_floor_median_w_m2k,float,W/m2K,Median exposed floor U-value
+n_exposed_floor,integer,count,Dwellings in group with an exposed ground/lower floor
+u_window_mean_w_m2k,float,W/m2K,Mean window U-value (WindowArea > 0 & 0 < U <= 6.5)
+u_window_median_w_m2k,float,W/m2K,Median window U-value
+u_door_mean_w_m2k,float,W/m2K,Mean exposed door U-value (DoorArea > 0 & 0 < U <= 6.5)
+u_door_median_w_m2k,float,W/m2K,Median exposed door U-value
+u_door_nondefault_mean_w_m2k,float,W/m2K,Mean exposed door U-value excluding the DEAP default 3.00 W/m2K (48% of all doors)
+pct_door_default_3_0,float,%,Share of exposed doors assigned exact DEAP default UvalueDoor == 3.00 W/m2K
+n_exposed_door,integer,count,Dwellings in group with an exposed external door
+u_envelope_weighted_mean_w_m2k,float,W/m2K,Area-weighted mean plane U-value of entire external heat-loss envelope
+fabric_heat_loss_mean_w_k,float,W/K,Mean total fabric heat-loss coefficient H_fabric = sum(U_i*A_i) + y*sum(A_i)
+hli_fabric_mean_w_m2k,float,W/m2K,Mean Fabric Heat Loss Indicator (H_fabric / TFA; SEAI heat-pump readiness benchmark <= 2.0 W/m2K)
+hli_fabric_median_w_m2k,float,W/m2K,Median Fabric Heat Loss Indicator
+thermal_bridging_mean_w_m2k,float,W/m2K,Mean linear thermal bridging y-value (ThermalBridgingFactor)
+pct_tb_default_0_15,float,%,Share of dwellings using conservative DEAP default ThermalBridgingFactor == 0.15 (~90% overall)
+floor_area_total_mean_m2,float,m2,Mean Total Treated Floor Area (SEAI column 'GroundFloorArea(sq m)' = sum of all storeys)
+floor_area_total_median_m2,float,m2,Median Total Treated Floor Area
+wall_area_mean_m2,float,m2,Mean external wall area
+roof_area_mean_m2,float,m2,Mean exposed roof area (incl. 0 m2 for non-top-floor apartments)
+exposed_floor_area_mean_m2,float,m2,Mean exposed ground/lower floor heat-loss area (SEAI 'FloorArea')
+window_area_mean_m2,float,m2,Mean glazed window area
+door_area_mean_m2,float,m2,Mean external door area
+total_envelope_area_mean_m2,float,m2,Mean total external heat-loss envelope area
+window_to_wall_ratio_mean,float,ratio (0-1),Mean Window-to-Facade Ratio = WindowArea / (WallArea + WindowArea + DoorArea)
+envelope_to_floor_ratio_mean,float,ratio,Mean Envelope-to-TFA compactness ratio
+no_storeys_mean,float,count,Mean number of storeys
+ground_floor_height_mean_m,float,m,Mean ground floor ceiling height (valid 1.5-6.0 m)
+first_floor_height_mean_m,float,m,Mean first floor ceiling height where present (valid 1.5-6.0 m)
+living_area_pct_mean,float,%,Mean living area as % of Total Floor Area
+year_construction_mean,float,year,Mean year of construction (valid 1700-2026)
+year_construction_median,float,year,Median year of construction
+assessment_year_median,float,year,Median year the BER assessment was performed
+permeability_tested_pct,float,%,Share of dwellings with a blower-door permeability test
+air_permeability_ach_mean,float,ACH (q50/20),Mean DEAP PermeabilityTestResult among tested dwellings
+air_permeability_q50_mean,float,m3/(h.m2)@50Pa,Mean airtightness q50 = 20 * PermeabilityTestResult among tested dwellings
+no_sides_sheltered_mean,float,count (0-4),Mean number of sheltered sides
+low_energy_lighting_pct_mean,float,%,Mean share of low-energy lighting
+mvhr_share_pct,float,%,Share of dwellings with balanced mechanical ventilation with heat recovery (MVHR)
+mvhr_efficiency_mean_pct,float,%,Mean MVHR heat exchanger efficiency among dwellings with MVHR
+hs_main_efficiency_mean_pct,float,%,Mean main space heating efficiency (10-700%)
+hs_main_efficiency_median_pct,float,%,Median main space heating efficiency
+wh_main_efficiency_mean_pct,float,%,Mean main water heating efficiency
+cylinder_insul_thickness_mean_mm,float,mm,Mean DHW hot water cylinder insulation thickness (NOT wall/roof insulation)
+heat_pump_share_pct,float,%,Share of dwellings with electric heat pump main space heating (eff >= 150%)
+mains_gas_share_pct,float,%,Share of dwellings with Mains Gas main space heating
+heating_oil_share_pct,float,%,Share of dwellings with Heating Oil main space heating
+direct_electric_share_pct,float,%,Share of dwellings with Direct/Storage Electric space heating
+solid_fuel_share_pct,float,%,Share of dwellings with Solid Fuel space heating
+solar_hot_water_share_pct,float,%,Share of dwellings with Solar Hot Water Heating
+onsite_ren_gen_share_pct,float,%,"Share of dwellings with on-site renewable electricity/energy production (e.g., Solar PV)"
+existing_rating_pct,float,%,Share of Existing dwelling BERs
+final_newbuild_pct,float,%,Share of Final (completed new-build) BERs
+provisional_rating_pct,float,%,Share of design-stage Provisional BERs (0% under CSO default)
+expired_over_10yr_pct,float,%,Share of certificates >10 years old (assessed before 2016-06-25; officially expired under SEAI 10-yr rule)
+multi_dwelling_mprn_pct,float,%,Share of records sharing an electricity MPRN with another dwelling (MultiDwellingMPRN == YES)
+post_may2026_scale_pct,float,%,Share of certificates issued under the post-24 May 2026 8-band EPBD scale
+ber_county_avg_mean_kwh_m2_yr,float,kWh/m2/yr,Equal-weighted mean of the 26 county-level mean as-published BER ratings
+ber_county_avg_std_kwh_m2_yr,float,kWh/m2/yr,Cross-county standard deviation of county-level mean BER ratings
+ber_norm2026_county_avg_mean_kwh_m2_yr,float,kWh/m2/yr,Equal-weighted mean of the 26 county-level mean 2026-normalized BER ratings
+delivered_county_avg_mean_kwh_m2_yr,float,kWh/m2/yr,Equal-weighted mean of the 26 county-level mean delivered energy intensities
+delivered_county_avg_std_kwh_m2_yr,float,kWh/m2/yr,Cross-county standard deviation of county-level mean delivered energy intensities
+delivered_county_avg_mean_kwh_yr,float,kWh/yr,Equal-weighted mean of the 26 county-level mean annual delivered energy per dwelling
+u_wall_county_avg_mean_w_m2k,float,W/m2K,Equal-weighted mean of the 26 county-level mean wall U-values
+u_roof_county_avg_mean_w_m2k,float,W/m2K,Equal-weighted mean of the 26 county-level mean roof U-values
+u_floor_county_avg_mean_w_m2k,float,W/m2K,Equal-weighted mean of the 26 county-level mean floor U-values
+u_window_county_avg_mean_w_m2k,float,W/m2K,Equal-weighted mean of the 26 county-level mean window U-values
+hli_county_avg_mean_w_m2k,float,W/m2K,Equal-weighted mean of the 26 county-level mean Fabric HLI values
+floor_area_county_avg_mean_m2,float,m2,Equal-weighted mean of the 26 county-level mean Total Floor Areas
+dominant_space_heating_fuel,string,-,Most common main space heating fuel
+dominant_water_heating_fuel,string,-,Most common main water heating fuel
+dominant_wall_type,string,-,Most common primary external wall construction
+dominant_roof_type,string,-,Most common predominant roof type
+dominant_structure_type,string,-,Most common structure type
+dominant_ventilation_method,string,-,Most common ventilation method
+dominant_thermal_mass,string,-,Most common thermal mass category
