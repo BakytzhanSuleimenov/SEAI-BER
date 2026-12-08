@@ -1,0 +1,86 @@
+{
+  "raw_rows_loaded": 1416995,
+  "extreme_ber_or_area_removed": 55,
+  "latest_assessment_date": "2026-06-25",
+  "ten_year_expiry_cutoff": "2016-06-25",
+  "provisional_rows_in_raw": 40729,
+  "expired_over_10yr_in_raw": 411234,
+  "post_may2026_scale_rows_in_raw": 20451,
+  "multi_dwelling_mprn_rows_in_raw": 10341,
+  "sa_code_populated_pct": 74.17,
+  "sa_code_error_gt_5pct_rows": 73940,
+  "deap_2026_elec_pef": 1.5,
+  "deap_2026_elec_co2_kg_kwh": 0.1685,
+  "include_provisional": false,
+  "valid_only_10yr": false,
+  "provisional_removed": 40729,
+  "counts": {
+    "Detached": 424594,
+    "Semi-Detached": 363689,
+    "Flats/Apartments": 271638
+  },
+  "total_target_dwellings": 1059921,
+  "elapsed_seconds": 210.2,
+  "outputs": [
+    {
+      "file": "00_combined_summary_weighted.csv",
+      "rows": 15,
+      "cols": 113,
+      "size_kb": 13.6
+    },
+    {
+      "file": "01_detached_weighted.csv",
+      "rows": 5,
+      "cols": 113,
+      "size_kb": 6.3
+    },
+    {
+      "file": "02_semi_detached_weighted.csv",
+      "rows": 5,
+      "cols": 113,
+      "size_kb": 6.3
+    },
+    {
+      "file": "03_flats_apartments_weighted.csv",
+      "rows": 5,
+      "cols": 113,
+      "size_kb": 6.3
+    },
+    {
+      "file": "04_detached_by_county_weighted.csv",
+      "rows": 104,
+      "cols": 108,
+      "size_kb": 74.2
+    },
+    {
+      "file": "05_semi_detached_by_county_weighted.csv",
+      "rows": 104,
+      "cols": 108,
+      "size_kb": 74.3
+    },
+    {
+      "file": "06_flats_apartments_by_county_weighted.csv",
+      "rows": 104,
+      "cols": 108,
+      "size_kb": 73.9
+    },
+    {
+      "file": "07_flats_apartments_subtypes_weighted.csv",
+      "rows": 20,
+      "cols": 107,
+      "size_kb": 16.2
+    },
+    {
+      "file": "08_scale_and_validity_sensitivity_weighted.csv",
+      "rows": 48,
+      "cols": 23,
+      "size_kb": 8.8
+    },
+    {
+      "file": "data_dictionary.csv",
+      "rows": 34,
+      "cols": 3,
+      "size_kb": 4.9
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+column_name,unit,description
+BuildingType,category,"Target archetype: Detached (Detached house), Semi-Detached (Semi-detached house), Flats/Apartments (Mid/Top/Ground-floor apartment, Maisonette, Apartment)."
+BER_Group,category,"Grouped BER energy rating: A (<=75), B (75-150), C-D (150-300 pre-2026; 150-275 post-May 2026), E-F-G (>300 pre-2026; >275 post-May 2026), or All Ratings (Weighted)."
+n_dwellings,count,Number of clean CSO-aligned Final + Existing dwellings in the archetype.
+share_within_building_type_pct,%,Dwelling-count share of this BER group within its BuildingType.
+cso_census2022_share_pct,%,Official CSO Q3 2026 Table 9 (2022 Census-weighted national stock) share for comparison against unweighted BER selection bias.
+total_floor_area_sum_m2,m2,Total Treated Floor Area (TFA) summed across all dwellings in group — exact denominator for TFA-weighted intensities.
+n_valid_delivered,count,Dwellings with complete non-null delivered end-use components (excludes unreported communal-heating rows).
+ber_area_w_kwh_m2_yr,kWh/m2/yr,Floor-area (TFA) weighted mean BER primary energy: sum(BER_i * TFA_i) / sum(TFA_i). Preserves exact total stock primary energy.
+ber_dw_mean_kwh_m2_yr,kWh/m2/yr,"Dwelling-count weighted mean BER primary energy across all sub-bands, counties, and subtypes."
+ber_median_kwh_m2_yr / p25 / p75,kWh/m2/yr,Median and interquartile range (25th/75th percentiles) of as-published BER.
+ber_county_equal_avg_kwh_m2_yr,kWh/m2/yr,Equal-weighted mean across 26 Irish counties (counties with n>=5) for contrast against dwelling/area weighting.
+ber_norm2026_area_w_kwh_m2_yr,kWh/m2/yr,TFA-weighted BER re-evaluated at DEAP 4.3.1 (May 2026) electricity PEF = 1.50 (removes 2008-2026 grid PEF drift).
+ber_norm2026_dw_mean_kwh_m2_yr,kWh/m2/yr,Dwelling-weighted BER re-evaluated at 2026 electricity PEF = 1.50.
+net_primary_mean_kwh_yr,kWh/yr,Mean annual net primary energy per dwelling (BER_i * TFA_i). Equals ber_area_w_kwh_m2_yr * floor_area_mean_m2.
+delivered_total_area_w_kwh_m2_yr,kWh/m2/yr,TFA-weighted reconstructed Delivered (final) energy: sum(DelivTotal_i) / sum(TFA_i). PEF-immune and closes stock energy balance.
+delivered_total_dw_mean_kwh_m2_yr,kWh/m2/yr,Dwelling-weighted mean Delivered (final) energy intensity.
+delivered_total_mean_kwh_yr,kWh/yr,Mean annual regulated Delivered energy per dwelling (space + water + lighting + pumps/fans; excludes appliances/cooking/EVs).
+net_delivered_area_w_kwh_m2_yr,kWh/m2/yr,TFA-weighted Net Delivered energy after subtracting on-site PV/renewable generation.
+delivered_{space|water|lighting|pumps_fans}_area_w_kwh_m2_yr,kWh/m2/yr,TFA-weighted Delivered end-use intensities (exact stock balance per end-use).
+co2_area_w_kg_m2_yr / co2_norm2026_area_w_kg_m2_yr,kgCO2/m2/yr,TFA-weighted CO2 intensity as-published vs normalized to 2026 electricity grid factor (0.1685 kgCO2/kWh).
+u_{wall|roof|floor|window|door}_area_w_w_m2k,W/m2K,Element-area weighted U-value over exposed elements (Area>0 & U>0): sum(U_i * A_i) / sum(A_i). Multiply by *_area_mean_m2 for exact mean element UA (W/K).
+u_{wall|roof|floor|window|door}_dw_mean_w_m2k,W/m2K,Dwelling-count weighted mean exposed U-value (Area>0 & U>0).
+u_{wall|roof|door}_nondefault_area_w_w_m2k,W/m2K,Element-area weighted U-value excluding conservative DEAP Table S3/2.21 age-band defaults (Ahern & Norton caveat).
+pct_{wall|roof}_on_deap_default / pct_door_default_3_0 / pct_tb_default_0_15,%,Share of exposed dwellings assigned exact conservative DEAP default U-values or thermal bridging y=0.15.
+pct_roof_exposed / pct_floor_exposed,%,Share of dwellings with exposed roof/ground floor (critical for Flats/Apartments where mid-floor units have no exposed roof/floor).
+u_envelope_area_w_w_m2k,W/m2K,Envelope-area weighted plane U-value across all 5 exposed elements: sum(UA_plane) / sum(TotalEnvelopeArea).
+thermal_bridging_area_w_w_m2k,W/m2K,Envelope-area weighted thermal bridging y-factor (W/m2K).
+hli_fabric_area_w_w_m2k,W/m2K,TFA-weighted Fabric Heat Loss Indicator: sum(H_fabric) / sum(TFA). Multiply by floor_area_mean_m2 for exact fabric_heat_loss_mean_w_k.
+fabric_heat_loss_mean_w_k,W/K,Mean total dwelling fabric heat loss coefficient H_fabric = sum(U_k * A_k) + y * A_env.
+{wall|roof|floor_exposed|window|door|envelope}_area_mean_m2,m2,"Mean element area across ALL dwellings in the archetype (0 where unexposed, e.g. mid-floor apartment roofs) so U_area_w * area_mean == mean UA."
+window_to_wall_ratio_area_w,ratio,Facade-area weighted window-to-wall ratio: sum(WindowArea) / sum(WallArea + WindowArea + DoorArea).
+hs_eff_energy_w_pct,%,Delivered-space-energy weighted mean space heating efficiency: sum(Eff_i * DelivSpace_i) / sum(DelivSpace_i) = exact stock UsefulHeat / DeliveredFuel.
+expired_over_10yr_pct,%,Share of certificates assessed >10 years before 2026-06-25 (before 2016-06-25).
+elec_pef_assessment_mean,ratio,Mean historical electricity Primary Energy Factor in effect when certificates were issued (2.70 in 2008 -> 1.50 in May 2026).
